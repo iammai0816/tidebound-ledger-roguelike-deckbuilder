@@ -7,7 +7,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;'
 export function cardHtml(card, opts = {}) {
   const d = CARDS[card.id];
   const rot = opts.fan ? `transform:rotate(${opts.fan}deg) translateY(${Math.abs(opts.fan) * 1.6}px)` : '';
-  return `<button class="card ${d.kind} ${opts.selected ? 'selected' : ''}" style="${rot}"
+  return `<button class="card ${d.kind} ${d.cost >= 2 && d.kind !== 'ward' ? 'rare' : ''} ${opts.selected ? 'selected' : ''}" style="${rot}"
     data-action="${opts.action || 'card'}" data-uid="${card.uid}" ${opts.disabled ? 'disabled' : ''}
     aria-label="${esc(cardName(card))}: ${esc(cardText(card))}">
     <span class="cost">${d.unplayable ? '—' : d.cost}</span>
@@ -68,7 +68,7 @@ function combatHtml(run, ui) {
       <div class="energy"><b>${c.energy}/${c.maxEnergy}</b><span>ENERGY</span></div>
       <div class="hand">${hand || '<p style="color:#9fd8e3">No cards in hand.</p>'}</div>
       <button class="endturn" data-action="endturn">End Turn ▶</button>
-      <div class="pile"><div class="stack">♻️</div>Discard<br><b>${c.discard.length}</b></div>
+      <div class="pile"><div class="stack">♻️</div>Discard<br><b>${c.discard.length}</b>${c.exhaust.length ? `<br>Exhausted ${c.exhaust.length}` : ''}</div>
     </div>`;
 }
 function mapHtml(run) {

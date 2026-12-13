@@ -113,3 +113,4 @@ button{font-family:inherit;cursor:pointer}
 .float{position:absolute;font-size:34px;font-weight:bold;color:#ffb199;text-shadow:0 3px 8px #000;animation:rise 1s forwards;pointer-events:none;z-index:20}
 @keyframes rise{to{transform:translateY(-70px);opacity:0}}
 @media(max-width:900px){.log{display:none}.hero{width:150px}.hero .figure{font-size:76px}.enemy{width:140px}.enemy .figure{font-size:72px}.card{width:126px;height:188px}}
+.card.rare{border-color:#c9973a;box-shadow:0 12px 24px #000b,0 0 18px #c9973a66}
